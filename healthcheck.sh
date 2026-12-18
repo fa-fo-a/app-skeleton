@@ -9,9 +9,14 @@ vendor/bin/phptools || exit 1
 if find tests/ -type f -name '*Test.php' | grep -q .; then
     vendor/bin/phpunit --stop-on-error --stop-on-failure || exit 1
     echo "Running: XDEBUG_MODE=coverage php vendor/bin/phpunit --stop-on-error --stop-on-failure --coverage-text"
-    XDEBUG_MODE=coverage php vendor/bin/phpunit --stop-on-error --stop-on-failure --coverage-text | grep 'Classes: 100.00%' || { echo "Command failed: General phpunit coverage check"; exit 1; }
+    XDEBUG_MODE=coverage php vendor/bin/phpunit --stop-on-error --stop-on-failure --coverage-text | grep 'Classes: 100.00%' || {
+        echo "Command failed: General phpunit coverage check"
+        exit 1
+    }
 else
     echo "No test files found in tests/ directory. Skipping PHPUnit checks."
 fi
+
+composer audit || exit 1
 
 echo "All health checks passed successfully. No errors detected."

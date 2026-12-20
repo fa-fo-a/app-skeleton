@@ -38,7 +38,7 @@ enter bash:
 healthcheck:
 	@echo "Tests and static analyzing of application..."
 	docker exec -u$(USER_ID) -w /var/www/html -e XDEBUG_MODE=off $(CONTAINER_NAME) /bin/bash ./healthcheck.sh | tee /tmp/healthcheck.log;
-	@echo "if healthcheck failed, check the log file var/log/healthcheck.log for details"
+	@echo "if healthcheck failed, check the log file /tmp/healthcheck.log for details"
 
 git-push:
 	@echo "Running healthcheck..."

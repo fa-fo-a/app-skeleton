@@ -41,7 +41,7 @@ healthcheck:
 		echo "Container $(CONTAINER_NAME) is not running. Run it by make build or make start "; \
 		exit 1; \
 	fi
-	docker exec -u$(USER_ID) -w /var/www/html -e XDEBUG_MODE=off $(CONTAINER_NAME) /bin/bash ./healthcheck.sh | tee var/log/healthcheck.log; \
+	docker exec -u$(USER_ID) -w /var/www/html -e XDEBUG_MODE=off $(CONTAINER_NAME) /bin/bash ./healthcheck.sh | tee var/log/healthcheck.log;
 	@echo "if healthcheck failed, check the log file var/log/healthcheck.log for details"
 
 git-push:

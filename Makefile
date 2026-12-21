@@ -14,6 +14,7 @@ build:
 purge:
 	@echo "Purging the project..."
 	USER_ID=$(USER_ID) docker compose down --volumes --remove-orphans
+	rm -rf vendor var .phpunit-cache
 
 # Start the project
 start:
